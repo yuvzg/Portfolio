@@ -22,3 +22,5 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+# Full-size source art (the site uses compressed copies in public/)
+design-assets/
