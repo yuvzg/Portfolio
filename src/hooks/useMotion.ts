@@ -1,18 +1,20 @@
 import { useEffect, useState, type RefObject } from "react";
 
 /** True when the visitor has asked the OS for reduced motion. */
-export const usePrefersReducedMotion = () => {
-  const [reduced, setReduced] = useState(
-    () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  );
+/** Live result of a CSS media query. */
+export const useMediaQuery = (query: string) => {
+  const [matches, setMatches] = useState(() => typeof window !== "undefined" && window.matchMedia(query).matches);
   useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const on = () => setReduced(mq.matches);
+    const mq = window.matchMedia(query);
+    const on = () => setMatches(mq.matches);
+    on();
     mq.addEventListener("change", on);
     return () => mq.removeEventListener("change", on);
-  }, []);
-  return reduced;
+  }, [query]);
+  return matches;
 };
+
+export const usePrefersReducedMotion = () => useMediaQuery("(prefers-reduced-motion: reduce)");
 
 /**
  * Scroll progress through an element, 0 → 1.

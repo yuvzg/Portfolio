@@ -105,7 +105,7 @@ export const HeroSection: React.FC = () => {
 
         {/* Statue with floating credential chips */}
         <div
-          className="relative z-10 -mt-[18vw] self-end -mr-10 sm:-mr-6 lg:m-0 lg:absolute lg:bottom-0 lg:right-[-3vw] xl:right-[1vw] lg:w-[min(56vw,1040px)] lg:h-[86svh]"
+          className="relative z-10 -mt-[7vw] self-end -mr-6 sm:-mr-4 lg:m-0 lg:absolute lg:bottom-0 lg:right-[-3vw] xl:right-[1vw] lg:w-[min(56vw,1040px)] lg:h-[86svh]"
         >
           <img
             src="/images/philosopher-laptop.webp"
@@ -114,7 +114,7 @@ export const HeroSection: React.FC = () => {
             width={1500}
             height={1049}
             fetchPriority="high"
-            className="pointer-events-none w-auto h-[40svh] sm:h-[50svh] lg:absolute lg:bottom-0 lg:right-0 lg:h-[72svh] max-h-[720px] object-contain drop-shadow-[0_30px_40px_rgba(10,20,60,0.45)] animate-rise [animation-delay:260ms] [animation-duration:1.2s]"
+            className="pointer-events-none w-[88vw] sm:w-[68vw] max-w-[640px] h-auto lg:w-auto lg:max-w-none lg:absolute lg:bottom-0 lg:right-0 lg:h-[72svh] lg:max-h-[720px] object-contain drop-shadow-[0_30px_40px_rgba(10,20,60,0.45)] animate-rise [animation-delay:260ms] [animation-duration:1.2s]"
             style={{ translate: "calc(var(--mx, 0) * -8px) calc(var(--my, 0) * -5px)" }}
           />
           <div className="hidden lg:block">

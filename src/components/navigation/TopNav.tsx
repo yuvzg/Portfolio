@@ -25,6 +25,7 @@ export const TopNav: React.FC<TopNavProps> = ({ active, theme = "dark", onHome =
   const dark = theme === "dark";
   const [open, setOpen] = useState(false);
   const listRef = useRef<HTMLDivElement>(null);
+  const navRef = useRef<HTMLElement>(null);
   const [thumb, setThumb] = useState<{ left: number; width: number } | null>(null);
 
   // Slide the glass "thumb" under the active link
@@ -40,9 +41,22 @@ export const TopNav: React.FC<TopNavProps> = ({ active, theme = "dark", onHome =
 
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    // Close on Esc, on scroll, and on a tap outside the nav
+    const close = () => setOpen(false);
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && close();
+    const onPointer = (e: PointerEvent) => {
+      if (!navRef.current?.contains(e.target as Node)) close();
+    };
+    const startY = window.scrollY;
+    const onScroll = () => Math.abs(window.scrollY - startY) > 24 && close();
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    window.addEventListener("pointerdown", onPointer);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("pointerdown", onPointer);
+      window.removeEventListener("scroll", onScroll);
+    };
   }, [open]);
 
   const muted = dark ? "text-white/75 hover:text-white" : "text-ink/65 hover:text-ink";
@@ -50,8 +64,9 @@ export const TopNav: React.FC<TopNavProps> = ({ active, theme = "dark", onHome =
   return (
     <div className="fixed top-3 sm:top-4 inset-x-0 z-50 flex justify-center px-3 pointer-events-none">
       <nav
+        ref={navRef}
         aria-label="Main"
-        className={`pointer-events-auto relative flex items-center gap-1 rounded-full p-1.5 transition-colors duration-500 ${
+        className={`pointer-events-auto relative flex w-full max-w-[28rem] sm:w-auto sm:max-w-none items-center gap-1 rounded-full p-1.5 transition-colors duration-500 ${
           dark ? "glass" : "glass-light"
         }`}
       >
@@ -109,7 +124,7 @@ export const TopNav: React.FC<TopNavProps> = ({ active, theme = "dark", onHome =
           href={profile.resumeUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className={`ml-1 px-4 py-2 rounded-full text-[0.92rem] font-semibold transition-colors ${
+          className={`ml-auto sm:ml-1 px-4 py-2 rounded-full text-[0.92rem] font-semibold transition-colors ${
             dark ? "bg-plaster text-ink hover:bg-white" : "bg-blueprint text-white hover:bg-blueprint-deep"
           }`}
         >
@@ -130,8 +145,8 @@ export const TopNav: React.FC<TopNavProps> = ({ active, theme = "dark", onHome =
         {open && (
           <div
             id="mobile-nav"
-            className={`sm:hidden absolute top-[calc(100%+0.5rem)] left-0 right-0 rounded-3xl p-2 flex flex-col animate-rise [animation-duration:.35s] ${
-              dark ? "glass" : "glass-light"
+            className={`sm:hidden absolute top-[calc(100%+0.5rem)] left-0 right-0 rounded-3xl p-2 flex flex-col animate-rise [animation-duration:.35s] backdrop-blur-xl border shadow-[0_24px_48px_-16px_rgb(6_14_50/0.55)] ${
+              dark ? "bg-blueprint-deep/95 border-white/20 text-white" : "bg-plaster/95 border-ink/10 text-ink"
             }`}
           >
             {NAV_SECTIONS.map((s) => (
@@ -141,7 +156,7 @@ export const TopNav: React.FC<TopNavProps> = ({ active, theme = "dark", onHome =
                 onHome={onHome}
                 onClick={() => setOpen(false)}
                 className={`px-4 py-3 rounded-2xl text-lg font-medium ${
-                  active === s.id ? (dark ? "bg-white/15" : "bg-white") : ""
+                  active === s.id ? (dark ? "bg-white/15" : "bg-white shadow-[0_2px_8px_rgb(18_23_43/0.1)]") : ""
                 }`}
               >
                 {s.label}

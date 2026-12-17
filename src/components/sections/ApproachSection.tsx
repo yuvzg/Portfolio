@@ -2,7 +2,7 @@ import React, { useRef } from "react";
 import { principles } from "../../data/principles";
 import { GUTTER } from "../../data/sections";
 import { sentenceCase } from "../../lib/text";
-import { usePrefersReducedMotion, useScrollProgress } from "../../hooks/useMotion";
+import { useMediaQuery, usePrefersReducedMotion, useScrollProgress } from "../../hooks/useMotion";
 
 const STEP = 360 / principles.length; // 90° for four faces
 
@@ -26,8 +26,10 @@ export const ApproachSection: React.FC = () => {
   const wrapRef = useRef<HTMLElement>(null);
   const progress = useScrollProgress(wrapRef, "sticky");
   const reduced = usePrefersReducedMotion();
+  // The drum needs a tall viewport; landscape phones get the plain grid
+  const short = useMediaQuery("(max-height: 600px)");
 
-  if (reduced) {
+  if (reduced || short) {
     return (
       <section id="approach" data-nav="dark" aria-labelledby="approach-heading" className={`bg-blueprint-deep text-white ${GUTTER} py-24`}>
         <h2 id="approach-heading" className="display text-[clamp(3.5rem,9vw,8rem)]">How I work</h2>

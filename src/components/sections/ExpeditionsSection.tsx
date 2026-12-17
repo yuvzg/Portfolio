@@ -74,6 +74,18 @@ export const ExpeditionsSection: React.FC = () => {
         </ol>
       </div>
 
+      {/* Below lg the bust closes the section, standing on its bottom edge */}
+      <div className="lg:hidden flex justify-end -mb-24 -mr-6 sm:-mr-10 mt-6" aria-hidden="true">
+        <img
+          src="/images/corinthian-warrior.webp"
+          alt=""
+          width={1040}
+          height={1512}
+          loading="lazy"
+          className="w-[78vw] sm:w-[56vw] max-w-[480px] h-auto drop-shadow-[0_30px_40px_rgba(10,20,60,0.45)]"
+        />
+      </div>
+
       {/* Warrior bust stays in view beside the timeline (desktop only) */}
       <div className="hidden lg:block lg:col-span-5" aria-hidden="true">
         <div className="sticky top-0 h-svh flex items-end justify-end">

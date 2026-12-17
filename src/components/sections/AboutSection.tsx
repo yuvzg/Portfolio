@@ -120,6 +120,17 @@ export const AboutSection: React.FC = () => {
           <InstagramCard />
         </div>
       </div>
+
+      {/* Below xl the statue can't sit beside the text, so it closes the section instead */}
+      <img
+        src="/images/philosopher-seated.webp"
+        alt=""
+        aria-hidden="true"
+        width={1350}
+        height={1165}
+        loading="lazy"
+        className="xl:hidden block mt-14 -mb-24 lg:-mb-32 -ml-6 sm:-ml-10 lg:-ml-16 w-[92vw] sm:w-[70vw] max-w-[620px] h-auto drop-shadow-[0_24px_30px_rgba(18,23,43,0.22)]"
+      />
     </section>
   );
 };
